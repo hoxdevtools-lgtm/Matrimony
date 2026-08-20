@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+/*
+  Palette sampled from keralamatrimony.com:
+  #9D3100 deep brand · #ED6402/#E06506 orange CTA · #009F3A green "Register Free"
+  #FF9800 rating amber · #A40F0F deep red · #F9DACF peach tint · #333/#777 text on white
+*/
+@theme {
+  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand-50: #fdf3ec;
+  --color-brand-100: #fae3d3;
+  --color-brand-200: #f4c4a3;
+  --color-brand-300: #ec9e6b;
+  --color-brand-400: #e1763a;
+  --color-brand-500: #c85a14;
+  --color-brand-600: #a84708;
+  --color-brand-700: #9d3100;
+  --color-brand-800: #7a2600;
+  --color-brand-900: #5c1d00;
+  --color-brand-950: #3d1300;
+
+  --color-saffron-50: #fff4ec;
+  --color-saffron-100: #ffe6d5;
+  --color-saffron-200: #fec9a4;
+  --color-saffron-300: #fba268;
+  --color-saffron-400: #f58232;
+  --color-saffron-500: #ed6402;
+  --color-saffron-600: #d25502;
+  --color-saffron-700: #ae4602;
+  --color-saffron-800: #8c3a06;
+  --color-saffron-900: #71300a;
+
+  --color-kmgreen-50: #e9f9ef;
+  --color-kmgreen-100: #d2f3de;
+  --color-kmgreen-500: #009f3a;
+  --color-kmgreen-600: #008a32;
+  --color-kmgreen-700: #007029;
+
+  --color-rating: #ff9800;
+  --color-blood: #a40f0f;
+  --color-peach: #f9dacf;
+  --color-peachlight: #fdf1ea;
+  --color-panel: #f7f8fb;
+  --color-ink: #333333;
+  --color-inkmute: #777777;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white font-sans text-ink antialiased;
+}
+
+.slim-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: #f4c4a3;
+  border-radius: 9999px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-in {
+  animation: toastIn 0.25s ease-out both;
+}
