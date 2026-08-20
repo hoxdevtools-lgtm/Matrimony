@@ -5,20 +5,22 @@ import { getProfile, profileCode } from '../data/profiles'
 import { ArrowRightIcon, SendIcon, VerifiedIcon } from '../components/Icons'
 
 export default function Messages() {
-  const { received, dailyDecisions, messages, sendMessage } = useApp()
+  const { received, dailyDecisions, messages, sendMessage, isPremium } = useApp()
   const [searchParams] = useSearchParams()
+  const paramId = Number(searchParams.get('with'))
 
-  // Everyone the user is connected with (accepted in either direction)
+  // Everyone the user is connected with (accepted in either direction).
+  // Premium members can also open a thread with anyone they navigated from.
   const connectedIds = [
     ...new Set([
       ...received.filter((r) => r.status === 'accepted').map((r) => r.id),
       ...Object.entries(dailyDecisions)
         .filter(([, d]) => d === 'accepted')
         .map(([id]) => Number(id)),
+      ...Object.keys(messages).map(Number),
+      ...(isPremium && paramId && getProfile(paramId) ? [paramId] : []),
     ]),
   ]
-
-  const paramId = Number(searchParams.get('with'))
   const [activeId, setActiveId] = useState(
     connectedIds.includes(paramId) ? paramId : connectedIds[0] ?? null
   )

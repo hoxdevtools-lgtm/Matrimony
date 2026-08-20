@@ -21,7 +21,7 @@ const columns = [
 ]
 
 export default function Footer() {
-  const { showToast } = useApp()
+  const { showToast, t } = useApp()
   const soon = () => showToast('Coming soon in the full version')
 
   return (
@@ -64,7 +64,10 @@ export default function Footer() {
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
             <p className="text-center text-[11px] font-bold sm:text-left">
-              This platform is strictly for matrimonial purposes only. It is not a dating website.
+              {t(
+                'This platform is strictly for matrimonial purposes only. It is not a dating website.',
+                'ഈ പ്ലാറ്റ്ഫോം വിവാഹ ആവശ്യങ്ങൾക്ക് മാത്രമുള്ളതാണ്. ഇതൊരു ഡേറ്റിംഗ് വെബ്സൈറ്റ് അല്ല.'
+              )}
             </p>
             <div className="flex items-center gap-3">
               {['Facebook', 'Instagram', 'YouTube'].map((s) => (

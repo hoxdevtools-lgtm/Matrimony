@@ -29,8 +29,17 @@ export function AppProvider({ children }) {
   const [recentlyViewed, setRecentlyViewed] = useState([])
   // set after completing the registration wizard
   const [userName, setUserName] = useState('')
+  // demo premium membership — activated from the Plans page, unlocks gated features
+  const [isPremium, setIsPremium] = useState(false)
+  // UI language: 'en' | 'ml'
+  const [lang, setLang] = useState('en')
   const [toast, setToast] = useState(null)
   const toastTimer = useRef(null)
+
+  const activatePremium = useCallback(() => setIsPremium(true), [])
+
+  // Tiny bilingual helper: t('English text', 'മലയാളം') — falls back to English
+  const t = useCallback((en, ml) => (lang === 'ml' && ml ? ml : en), [lang])
 
   const showToast = useCallback((message) => {
     setToast(message)
@@ -106,6 +115,11 @@ export function AppProvider({ children }) {
     recentlyViewed,
     userName,
     setUserName,
+    isPremium,
+    activatePremium,
+    lang,
+    setLang,
+    t,
     toast,
     showToast,
     toggleInterest,

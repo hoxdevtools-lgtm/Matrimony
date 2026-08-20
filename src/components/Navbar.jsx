@@ -1,21 +1,43 @@
 import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { BellIcon, MenuIcon, XIcon } from './Icons'
-
-const links = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/browse', label: 'Search Matches' },
-  { to: '/dashboard', label: 'My Matches' },
-  { to: '/messages', label: 'Messages' },
-]
+import { BellIcon, CrownIcon, MenuIcon, XIcon } from './Icons'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [bellOpen, setBellOpen] = useState(false)
-  const { showToast, notifications, markAllNotificationsRead, markNotificationRead } = useApp()
+  const {
+    showToast, notifications, markAllNotificationsRead, markNotificationRead,
+    isPremium, lang, setLang, t,
+  } = useApp()
   const navigate = useNavigate()
   const unread = notifications.filter((n) => !n.read).length
+
+  const links = [
+    { to: '/', label: t('Home', 'ഹോം'), end: true },
+    { to: '/browse', label: t('Search Matches', 'തിരയുക') },
+    { to: '/dashboard', label: t('My Matches', 'എന്റെ മാച്ചുകൾ') },
+    { to: '/messages', label: t('Messages', 'സന്ദേശങ്ങൾ') },
+  ]
+
+  const langToggle = (
+    <div className="flex items-center gap-0.5 rounded-full border border-neutral-200 bg-white p-0.5">
+      {[
+        { v: 'en', l: 'EN' },
+        { v: 'ml', l: 'മലയാളം' },
+      ].map((o) => (
+        <button
+          key={o.v}
+          onClick={() => setLang(o.v)}
+          className={`rounded-full px-2.5 py-0.5 text-[10px] font-black transition ${
+            lang === o.v ? 'bg-saffron-500 text-white' : 'text-inkmute hover:text-saffron-600'
+          }`}
+        >
+          {o.l}
+        </button>
+      ))}
+    </div>
+  )
 
   const openNotification = (n) => {
     markNotificationRead(n.id)
@@ -78,11 +100,14 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 bg-white shadow-sm">
       {/* Thin top strip */}
       <div className="border-b border-neutral-100 bg-panel">
-        <div className="mx-auto flex h-7 max-w-7xl items-center justify-between px-4 text-[11px] text-inkmute sm:px-6 lg:px-8">
-          <span>From Kalyanam Group — trusted by Malayalees worldwide</span>
-          <button onClick={() => showToast('Coming soon in the full version')} className="font-bold text-saffron-600 hover:text-saffron-700">
-            Help
-          </button>
+        <div className="mx-auto flex h-8 max-w-7xl items-center justify-between gap-3 px-4 text-[11px] text-inkmute sm:px-6 lg:px-8">
+          <span className="hidden sm:inline">{t('From Kalyanam Group — trusted by Malayalees worldwide', 'മലയാളികളുടെ വിശ്വസ്ത വിവാഹ സേവനം')}</span>
+          <div className="flex items-center gap-3">
+            {langToggle}
+            <button onClick={() => showToast('Coming soon in the full version')} className="font-bold text-saffron-600 hover:text-saffron-700">
+              {t('Help', 'സഹായം')}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -93,8 +118,13 @@ export default function Navbar() {
             <span className="text-brand-700">Kerala</span>
             <span className="text-saffron-500">Kalyanam</span>
           </span>
-          <span className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-inkmute">
-            The trusted matrimony for Malayalees
+          <span className="mt-0.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-inkmute">
+            {t('The trusted matrimony for Malayalees', 'വിശ്വസ്ത മാട്രിമോണി')}
+            {isPremium && (
+              <span className="flex items-center gap-0.5 rounded-full bg-rating/15 px-1.5 py-0.5 text-[9px] font-black tracking-normal text-saffron-700 ring-1 ring-rating/50">
+                <CrownIcon className="w-2.5 h-2.5 text-rating" /> PREMIUM
+              </span>
+            )}
           </span>
         </Link>
 
@@ -126,13 +156,13 @@ export default function Navbar() {
               }}
               className="rounded-full bg-saffron-500 px-5 py-2 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-saffron-600"
             >
-              Login
+              {t('Login', 'ലോഗിൻ')}
             </button>
             <Link
               to="/register"
               className="rounded-full bg-kmgreen-500 px-5 py-2 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-kmgreen-600"
             >
-              Register Free
+              {t('Register Free', 'സൗജന്യ രജിസ്ട്രേഷൻ')}
             </Link>
           </div>
         </div>
@@ -172,7 +202,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="mt-2 rounded-full bg-kmgreen-500 px-5 py-2.5 text-center text-sm font-black uppercase text-white"
             >
-              Register Free
+              {t('Register Free', 'സൗജന്യ രജിസ്ട്രേഷൻ')}
             </Link>
             <button
               onClick={() => {
@@ -182,7 +212,7 @@ export default function Navbar() {
               }}
               className="rounded-full bg-saffron-500 px-5 py-2.5 text-center text-sm font-black uppercase text-white"
             >
-              Login
+              {t('Login', 'ലോഗിൻ')}
             </button>
           </div>
         </nav>

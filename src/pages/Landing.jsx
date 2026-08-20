@@ -8,7 +8,7 @@ const AGES = Array.from({ length: 17 }, (_, i) => 22 + i) // 22–38
 
 export default function Landing() {
   const navigate = useNavigate()
-  const { showToast } = useApp()
+  const { showToast, t, lang } = useApp()
 
   // Hero registration card
   const [profileFor, setProfileFor] = useState('Myself')
@@ -52,15 +52,20 @@ export default function Landing() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-20 lg:px-8">
           <div className="text-center lg:text-left">
             <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-rating ring-1 ring-white/20">
-              <SparkleIcon className="w-3.5 h-3.5" /> No. 1 choice of Malayalee families
+              <SparkleIcon className="w-3.5 h-3.5" /> {t('No. 1 choice of Malayalee families', 'മലയാളി കുടുംബങ്ങളുടെ ഒന്നാം തിരഞ്ഞെടുപ്പ്')}
             </p>
             <h1 className="mt-5 text-3xl font-black leading-tight text-white sm:text-5xl">
-              The most trusted matrimony service for{' '}
-              <span className="text-rating">Malayalees!</span>
+              {lang === 'ml' ? (
+                <>മലയാളികൾക്കായുള്ള ഏറ്റവും <span className="text-rating">വിശ്വസ്തമായ</span> വിവാഹ സേവനം!</>
+              ) : (
+                <>The most trusted matrimony service for <span className="text-rating">Malayalees!</span></>
+              )}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base lg:mx-0">
-              Lakhs of verified Malayali brides and grooms from every district of Kerala and
-              across the world. Your family&rsquo;s search, made safe and simple.
+              {t(
+                'Lakhs of verified Malayali brides and grooms from every district of Kerala and across the world. Your family’s search, made safe and simple.',
+                'കേരളത്തിലെ എല്ലാ ജില്ലകളിൽ നിന്നും ലോകമെമ്പാടും നിന്നുമുള്ള ലക്ഷക്കണക്കിന് പരിശോധിച്ച പ്രൊഫൈലുകൾ. നിങ്ങളുടെ കുടുംബത്തിന്റെ അന്വേഷണം, സുരക്ഷിതവും ലളിതവുമായി.'
+              )}
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
               {['100% mobile-verified profiles', 'Jathakam & star matching', 'Trusted by parents'].map((t) => (
@@ -73,8 +78,8 @@ export default function Landing() {
 
           {/* Register-free card */}
           <form onSubmit={onRegister} className="rounded-lg bg-white p-5 shadow-2xl sm:p-6">
-            <h2 className="text-center text-lg font-black text-brand-700">Create a Matrimony Profile</h2>
-            <p className="mt-0.5 text-center text-xs font-bold text-inkmute">Find your perfect match — register free</p>
+            <h2 className="text-center text-lg font-black text-brand-700">{t('Create a Matrimony Profile', 'മാട്രിമോണി പ്രൊഫൈൽ സൃഷ്ടിക്കുക')}</h2>
+            <p className="mt-0.5 text-center text-xs font-bold text-inkmute">{t('Find your perfect match — register free', 'അനുയോജ്യ പങ്കാളിയെ കണ്ടെത്തൂ — സൗജന്യമായി')}</p>
 
             <label className="mt-5 block">
               <span className="mb-1 block text-xs font-bold text-inkmute">Profile created for</span>
@@ -118,7 +123,7 @@ export default function Landing() {
               type="submit"
               className="mt-5 w-full rounded-sm bg-kmgreen-500 py-3 text-sm font-black uppercase tracking-wider text-white shadow-md transition hover:bg-kmgreen-600"
             >
-              Register Free
+              {t('Register Free', 'സൗജന്യമായി രജിസ്റ്റർ ചെയ്യുക')}
             </button>
             <p className="mt-2.5 text-center text-[10px] leading-relaxed text-inkmute">
               *By clicking Register Free, you agree to our{' '}
@@ -158,7 +163,11 @@ export default function Landing() {
       <section className="bg-white py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-xl font-black text-ink sm:text-2xl">
-            Search Malayalee <span className="text-saffron-600">brides &amp; grooms</span>
+            {lang === 'ml' ? (
+              <>മലയാളി <span className="text-saffron-600">വധൂവരന്മാരെ</span> തിരയുക</>
+            ) : (
+              <>Search Malayalee <span className="text-saffron-600">brides &amp; grooms</span></>
+            )}
           </h2>
           <form
             onSubmit={onSearch}
@@ -301,7 +310,7 @@ export default function Landing() {
       <section className="bg-peachlight py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-center text-2xl font-black text-ink sm:text-3xl">
-            Millions have found their life partner here!
+            {t('Millions have found their life partner here!', 'ലക്ഷക്കണക്കിന് പേർ ഇവിടെ ജീവിതപങ്കാളിയെ കണ്ടെത്തി!')}
           </h2>
           <p className="mt-1.5 text-center text-sm font-bold text-inkmute">Real couples, real stories from across Kerala</p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -342,11 +351,12 @@ export default function Landing() {
 }
 
 function FaqSection() {
+  const { t } = useApp()
   const [openIdx, setOpenIdx] = useState(0)
   return (
     <section className="bg-white py-12">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
-        <h2 className="text-center text-2xl font-black text-ink sm:text-3xl">Frequently Asked Questions</h2>
+        <h2 className="text-center text-2xl font-black text-ink sm:text-3xl">{t('Frequently Asked Questions', 'പതിവ് ചോദ്യങ്ങൾ')}</h2>
         <div className="mt-7 divide-y divide-neutral-200 rounded-lg border border-neutral-200">
           {FAQS.map((f, i) => (
             <div key={f.q}>

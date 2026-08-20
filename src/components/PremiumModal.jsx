@@ -1,8 +1,8 @@
-import { useApp } from '../context/AppContext'
+import { useNavigate } from 'react-router-dom'
 import { CrownIcon, XIcon, CheckIcon } from './Icons'
 
 export default function PremiumModal({ open, onClose }) {
-  const { showToast } = useApp()
+  const navigate = useNavigate()
   if (!open) return null
 
   return (
@@ -38,11 +38,11 @@ export default function PremiumModal({ open, onClose }) {
           <button
             onClick={() => {
               onClose()
-              showToast('Coming soon in the full version')
+              navigate('/plans')
             }}
             className="mt-6 w-full rounded-sm bg-saffron-500 py-3 text-sm font-black uppercase tracking-wide text-white shadow-md transition hover:bg-saffron-600"
           >
-            Upgrade to Premium — ₹999/mo
+            View Premium Plans — from ₹999/mo
           </button>
           <button onClick={onClose} className="mt-3 w-full py-1 text-center text-xs font-bold text-inkmute hover:text-brand-700">
             Maybe later

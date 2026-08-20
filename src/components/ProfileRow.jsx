@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { profileCode } from '../data/profiles'
+import { matchScore, profileCode } from '../data/profiles'
 import { BookmarkIcon, HeartIcon, VerifiedIcon } from './Icons'
 
 // Horizontal search-result card, styled after KM's match list.
@@ -34,6 +34,16 @@ export default function ProfileRow({ profile }) {
                 <VerifiedIcon className="w-3 h-3" /> Verified
               </span>
             )}
+            <span
+              className={`ml-auto rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                matchScore(profile.id) >= 85
+                  ? 'bg-kmgreen-50 text-kmgreen-700 ring-1 ring-kmgreen-500/30'
+                  : 'bg-saffron-50 text-saffron-700 ring-1 ring-saffron-200'
+              }`}
+              title="Compatibility with your preferences"
+            >
+              {matchScore(profile.id)}% Match
+            </span>
           </div>
           <p className="mt-0.5 text-[11px] font-bold text-inkmute">
             {profileCode(profile.id)} · {profile.lastActive}

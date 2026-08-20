@@ -9,6 +9,8 @@ import ProfileDetail from './pages/ProfileDetail'
 import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import Messages from './pages/Messages'
+import Plans from './pages/Plans'
+import Compare from './pages/Compare'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -31,6 +33,8 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/messages" element={<Messages />} />
+          <Route path="/plans" element={<Plans />} />
+          <Route path="/compare" element={<Compare />} />
         </Routes>
       </main>
       <Footer />

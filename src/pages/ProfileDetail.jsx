@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { PROFILES, getProfile, profileCode } from '../data/profiles'
+import { PROFILES, getProfile, matchScore, profileCode } from '../data/profiles'
 import { useApp } from '../context/AppContext'
 import ProfileCard from '../components/ProfileCard'
 import PremiumModal from '../components/PremiumModal'
 import PoruthamModal from '../components/PoruthamModal'
+import ReportModal from '../components/ReportModal'
 import {
   HeartIcon, BookmarkIcon, ChatIcon, VerifiedIcon, LockIcon, CrownIcon,
 } from '../components/Icons'
@@ -24,11 +25,12 @@ export default function ProfileDetail() {
   const { id } = useParams()
   const profile = getProfile(id)
   const navigate = useNavigate()
-  const { interestsSent, shortlisted, toggleInterest, toggleShortlist, showToast, trackView, isConnected } = useApp()
+  const { interestsSent, shortlisted, toggleInterest, toggleShortlist, showToast, trackView, isConnected, isPremium } = useApp()
   const [tab, setTab] = useState('About')
   const [activePhoto, setActivePhoto] = useState(0)
   const [premiumOpen, setPremiumOpen] = useState(false)
   const [poruthamOpen, setPoruthamOpen] = useState(false)
+  const [reportOpen, setReportOpen] = useState(false)
 
   useEffect(() => {
     if (profile) trackView(profile.id)
@@ -143,10 +145,18 @@ export default function ProfileDetail() {
   return (
     <div className="bg-panel pb-24">
       <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-        <nav className="text-xs text-inkmute">
-          <Link to="/browse" className="font-bold text-saffron-600 hover:underline">Search Matches</Link>
-          <span className="mx-1.5">/</span>
-          <span className="font-bold text-ink">{profile.name}</span>
+        <nav className="flex items-center justify-between text-xs text-inkmute">
+          <span>
+            <Link to="/browse" className="font-bold text-saffron-600 hover:underline">Search Matches</Link>
+            <span className="mx-1.5">/</span>
+            <span className="font-bold text-ink">{profile.name}</span>
+          </span>
+          <button
+            onClick={() => setReportOpen(true)}
+            className="font-bold text-inkmute transition hover:text-blood"
+          >
+            ⚑ Report / Block
+          </button>
         </nav>
 
         <div className="mt-4 grid gap-6 lg:grid-cols-[380px_1fr]">
@@ -198,6 +208,15 @@ export default function ProfileDetail() {
                       <VerifiedIcon className="w-3.5 h-3.5" /> Verified
                     </span>
                   )}
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-black ${
+                      matchScore(profile.id) >= 85
+                        ? 'bg-kmgreen-50 text-kmgreen-700 ring-1 ring-kmgreen-500/30'
+                        : 'bg-saffron-50 text-saffron-700 ring-1 ring-saffron-200'
+                    }`}
+                  >
+                    {matchScore(profile.id)}% Match
+                  </span>
                 </div>
                 <p className="mt-1.5 text-sm font-bold text-inkmute">
                   {profileCode(profile.id)} · {profile.height} · {profile.profession} · {profile.city}
@@ -296,7 +315,7 @@ export default function ProfileDetail() {
           </button>
           <button
             onClick={() =>
-              isConnected(profile.id)
+              isConnected(profile.id) || isPremium
                 ? navigate(`/messages?with=${profile.id}`)
                 : setPremiumOpen(true)
             }
@@ -304,7 +323,7 @@ export default function ProfileDetail() {
           >
             <ChatIcon className="w-4 h-4" />
             <span className="hidden sm:inline">Chat</span>
-            {!isConnected(profile.id) && (
+            {!isConnected(profile.id) && !isPremium && (
               <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rating text-white shadow">
                 <CrownIcon className="w-3 h-3" />
               </span>
@@ -315,6 +334,7 @@ export default function ProfileDetail() {
 
       <PremiumModal open={premiumOpen} onClose={() => setPremiumOpen(false)} />
       <PoruthamModal open={poruthamOpen} onClose={() => setPoruthamOpen(false)} profile={profile} />
+      <ReportModal open={reportOpen} onClose={() => setReportOpen(false)} profile={profile} />
     </div>
   )
 }

@@ -810,6 +810,9 @@ export const CANNED_REPLIES = [
   'Perfect. I will ask Amma to speak with your family and fix a convenient date. Speak soon!',
 ]
 
+// Deterministic demo "match score" — stable per profile, 72–98%
+export const matchScore = (id) => 72 + ((Number(id) * 37) % 27)
+
 export const getProfile = (id) => PROFILES.find((p) => p.id === Number(id))
 
 export const uniqueValues = (key) =>

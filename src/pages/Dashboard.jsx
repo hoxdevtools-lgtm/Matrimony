@@ -51,7 +51,7 @@ function EmptyTab({ message, cta, to }) {
 
 export default function Dashboard() {
   const {
-    userName, interestsSent, shortlisted, received, dailyDecisions, recentlyViewed,
+    userName, interestsSent, shortlisted, received, dailyDecisions, recentlyViewed, isPremium,
     toggleInterest, toggleShortlist, respondToInterest, decideDailyMatch, showToast,
   } = useApp()
   const navigate = useNavigate()
@@ -229,6 +229,16 @@ export default function Dashboard() {
             ))}
 
           {/* ---- Shortlisted ---- */}
+          {tab === 'Shortlisted' && shortlisted.length >= 2 && (
+            <div className="flex justify-end">
+              <Link
+                to="/compare"
+                className="flex items-center gap-1.5 rounded-sm border border-saffron-500 px-4 py-2 text-[11px] font-black uppercase tracking-wide text-saffron-600 transition hover:bg-saffron-50"
+              >
+                ⚖️ Compare all ({shortlisted.length})
+              </Link>
+            </div>
+          )}
           {tab === 'Shortlisted' &&
             (shortlisted.length === 0 ? (
               <EmptyTab message="Your shortlist is empty — save profiles you’d like to revisit." cta="Browse profiles" to="/browse" />
@@ -266,7 +276,7 @@ export default function Dashboard() {
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {PROFILE_VIEWERS.map((id, i) => {
               const p = getProfile(id)
-              const locked = i > 0
+              const locked = i > 0 && !isPremium
               return (
                 <div key={id} className="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
                   <div className="relative aspect-square overflow-hidden bg-peachlight">
@@ -277,7 +287,7 @@ export default function Dashboard() {
                     />
                     {locked && (
                       <button
-                        onClick={() => setPremiumOpen(true)}
+                        onClick={() => navigate('/plans')}
                         className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 bg-brand-900/30 text-white transition hover:bg-brand-900/40"
                       >
                         <LockIcon className="w-6 h-6" />
@@ -315,7 +325,8 @@ export default function Dashboard() {
           </section>
         )}
 
-        {/* Single restrained premium teaser */}
+        {/* Single restrained premium teaser (hidden once premium) */}
+        {!isPremium && (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-saffron-200 bg-gradient-to-r from-saffron-50 to-white px-6 py-5">
           <div className="flex items-center gap-3.5">
             <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-saffron-100 ring-1 ring-saffron-300">
@@ -327,12 +338,13 @@ export default function Dashboard() {
             </div>
           </div>
           <button
-            onClick={() => setPremiumOpen(true)}
+            onClick={() => navigate('/plans')}
             className="rounded-sm bg-saffron-500 px-6 py-2.5 text-sm font-black uppercase tracking-wide text-white shadow-sm transition hover:bg-saffron-600"
           >
             Upgrade Now
           </button>
         </div>
+        )}
 
         <PremiumModal open={premiumOpen} onClose={() => setPremiumOpen(false)} />
       </div>

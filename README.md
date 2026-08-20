@@ -42,6 +42,8 @@ Then open the printed localhost URL. Responsive from 375px (phone) to 1440px+ (l
 | `/register` | 4-step wizard (Basic → Religious → Professional → Photos) with validation and mock upload → lands on Dashboard |
 | `/dashboard` | My Matches — completeness meter, Daily Matches / Interests Received / Sent / Shortlisted tabs with Accept·Decline actions, "Who viewed your profile" (premium-locked), "Recently viewed", one premium teaser |
 | `/messages` | Chat inbox — unlocked per match once an interest is accepted; sending works locally with simulated replies |
+| `/plans` | Premium plans (Gold / Diamond / Platinum) with a demo checkout — activating actually unlocks premium features across the app |
+| `/compare` | Side-by-side comparison table of shortlisted profiles |
 
 ## Feature highlights
 
@@ -53,6 +55,16 @@ Then open the printed localhost URL. Responsive from 375px (phone) to 1440px+ (l
 - **Who viewed your profile** — first viewer revealed, the rest blurred behind Premium.
 - **Search by Profile ID** — enter e.g. `KK107330` on the Search page to jump straight to a profile.
 - **Recently viewed** — the dashboard tracks profiles you open this session.
+- **Working premium upgrade** — choose a plan on `/plans`, "Activate Demo Access", and the app
+  genuinely unlocks: PREMIUM chip in the header, profile viewers unblur, chat opens with any
+  profile, and upgrade teasers disappear.
+- **EN / മലയാളം toggle** — in the header top strip; translates the navbar, hero, register card,
+  search heading, stories heading, FAQ heading, and footer disclaimer (Noto Sans Malayalam).
+- **Match score** — deterministic compatibility badge (72–98%) on search rows, profile pages,
+  and the compare table.
+- **Compare shortlisted** — "Compare all" on the dashboard's Shortlisted tab opens a side-by-side
+  table (age, star, education, diet…) with remove buttons.
+- **Report / Block** — a safety modal on every profile with reasons and an optional block.
 
 ## Demo notes
 

@@ -6,7 +6,7 @@
   #FF9800 rating amber · #A40F0F deep red · #F9DACF peach tint · #333/#777 text on white
 */
 @theme {
-  --font-sans: "Lato", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Lato", "Noto Sans Malayalam", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --color-brand-50: #fdf3ec;
   --color-brand-100: #fae3d3;
